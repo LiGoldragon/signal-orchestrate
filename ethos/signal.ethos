@@ -66,13 +66,13 @@ Signal
   FlowId.String
   LockPath.String
   LockReason.String
-  LockRequest.{ LockName FlowId Vector<LockPath> LockReason }
-  Lock.{ LockId LockName FlowId Vector<LockPath> LockReason }
+  LockRequest.{ LockName FlowId ⟦ LockPath ⟧ LockReason }
+  Lock.{ LockId LockName FlowId ⟦ LockPath ⟧ LockReason }
   LockOverlap.{ LockPath Lock }
   LockRejection.[ DuplicateName.Lock  PathOverlap.LockOverlap
                   NoPath  RelativePath.LockPath  ParentComponent.LockPath
                   NulCharacter.LockPath  DuplicatePath.LockPath ]
   ReleaseRejection.[ UnknownLockId ]
   ObserveSelection.[ Locks ]
-  Observation.[ Locks.Vector<Lock> ]
+  Observation.[ Locks.⟦ Lock ⟧ ]
   Refusal.[ Store.String ] ]
