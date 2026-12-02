@@ -1004,7 +1004,7 @@ rec {
       };
       "signal-orchestrate" = rec {
         crateName = "signal-orchestrate";
-        version = "6.0.0";
+        version = "6.1.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_orchestrate";
