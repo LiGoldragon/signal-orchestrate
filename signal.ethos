@@ -1,0 +1,22 @@
+Signal
+[]
+[ Lock.LockRequest
+  Give.{ LockId FlowId }
+  Release.LockId
+  ReleaseAll.FlowId
+  Observe ]
+[ Locked.Lock
+  Given.Lock
+  Released.Lock
+  ReleasedAll.⟦Lock⟧
+  Observed.⟦Lock⟧
+  Overlapped.Lock
+  Faulty.LockPath
+  Unknown.LockId ]
+[ LockId.Integer
+  LockName.String
+  FlowId.String
+  LockPath.String
+  LockReason.String
+  LockRequest.{ LockName FlowId ⟦LockPath⟧ LockReason }
+  Lock.{ LockId LockName FlowId ⟦LockPath⟧ LockReason } ]
