@@ -1,5 +1,24 @@
 # Upgrades
 
+## 7.1.2 to 7.1.3 — the greeting test names no crate version, the format check reads the manifest
+
+Nothing breaks: the schema, the wire frames, the API and the greeting are
+unchanged. The greeting of `Input` is still -6797987397193072314, as at 7.1.2.
+
+What changed:
+
+- `tests/greetings.rs` no longer names the crate's own version in its comments
+  or its test names. It says the values pinned there, and names what they
+  depend on: Signal 18.0.0 (1ba7c85) and Ethos Zero 52.0.1 (ffd49c2). A release
+  that does not move the greeting no longer edits the test; the release that
+  moves it says so here.
+- The flake's `fmt` check runs `cargo fmt --check`, which takes the files and
+  the edition from the manifest, in place of rustfmt over a hand-written list
+  of files with the edition written a second time.
+
+How to upgrade: nothing to change; a pin moves from the earlier revision to this
+one at will.
+
 ## 7.1.1 to 7.1.2 — the format check covers the tests, build.rs reruns on its inputs
 
 Nothing breaks: the schema, the wire frames, the API and the greeting are

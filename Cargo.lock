@@ -291,7 +291,7 @@ dependencies = [
 
 [[package]]
 name = "signal-orchestrate"
-version = "7.1.2"
+version = "7.1.3"
 dependencies = [
  "datom-codec",
  "ethos-zero",

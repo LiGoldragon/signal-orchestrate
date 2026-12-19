@@ -5,8 +5,12 @@
     cargoNix = ./Cargo.nix;
     memberChecks = { check, ... }: { signal-orchestrate = check "signal-orchestrate" [ "datom" ]; };
     extraChecks = { pkgs, toolchain, ... }: {
+      # Every target is rustfmt-clean, as `cargo fmt --check` reads it from the
+      # manifest: its files and its edition.
       fmt = pkgs.runCommand "signal-orchestrate-format" { nativeBuildInputs = [ toolchain ]; } ''
-        rustfmt --edition 2021 --check ${./src}/lib.rs ${./build.rs} ${./tests}/*.rs
+        export HOME="$TMPDIR"
+        cd ${./.}
+        cargo fmt --check
         touch $out
       '';
     };
