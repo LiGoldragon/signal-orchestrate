@@ -1,10 +1,11 @@
 [package]
 name = "signal-orchestrate"
-version = "7.1.0"
+version = "7.1.1"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
 description = "Orchestrate's ordinary Signal: Lock, Give, Release, ReleaseAll and Observe"
+build = "build.rs"
 
 [lib]
 path = "src/lib.rs"
@@ -18,3 +19,6 @@ datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "f95dd
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3", optional = true }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "1ba7c856c48da8bea78868ddb0026eea5d091a16", default-features = false }
+
+[build-dependencies]
+ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405" }

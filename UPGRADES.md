@@ -1,5 +1,26 @@
 # Upgrades
 
+## 7.1.0 to 7.1.1 — a Nix gate, a build-time check, greeting tests
+
+Nothing breaks: the schema, the wire frames, the API and the greeting are
+unchanged. The greeting of `Input` is still -6797987397193072314, as at 7.1.0.
+
+What changed:
+
+- The dead constant `const ETHOS: &str = include_str!("../signal.ethos");` is
+  removed from `src/lib.rs`, which is now exactly Ethos Zero 52.0.1's (ffd49c2)
+  output for `signal.ethos`.
+- `build.rs` generates `signal.ethos` with the ethos-zero library pinned at
+  ffd49c2 (a build-dependency) and refuses a build in which the output is not
+  byte-identical to `src/lib.rs`, or names a hand-written type.
+- `tests/greetings.rs` pins `<Input as signal::Greeting>::GREETING` and the
+  `CONTRACT_DIGEST` of `Input` and `Output`, at this version.
+- A Nix gate: `flake.nix` on the shared build base, with `Cargo.nix`,
+  `crate-hashes.json`, `flake.lock` and `rust-toolchain.toml`.
+
+How to upgrade: nothing to change; a pin moves from the earlier revision to this
+one at will.
+
 ## 7.0.1 to 7.1.0 — on Signal 18, generated at Ethos Zero 52.0.1
 
 `signal.ethos` is unchanged, so the schema and the wire frames are unchanged.

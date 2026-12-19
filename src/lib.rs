@@ -288,5 +288,3 @@ impl ::signal::Contracted for Output {
         ],
     );
 }
-
-const ETHOS: &str = include_str!("../signal.ethos");
