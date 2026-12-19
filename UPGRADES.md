@@ -1,5 +1,22 @@
 # Upgrades
 
+## 7.1.1 to 7.1.2 — the format check covers the tests, build.rs reruns on its inputs
+
+Nothing breaks: the schema, the wire frames, the API and the greeting are
+unchanged. The greeting of `Input` is still -6797987397193072314, as at 7.1.1.
+
+What changed:
+
+- The flake's `fmt` check now runs rustfmt (edition 2021) over `tests/*.rs` as
+  well as `src/lib.rs` and `build.rs`.
+- `build.rs` prints `cargo:rerun-if-changed` for `signal.ethos` and
+  `src/lib.rs`, so it reruns only when its inputs change.
+- `tests/greetings.rs` names this version in its comments; its values are
+  unchanged.
+
+How to upgrade: nothing to change; a pin moves from the earlier revision to this
+one at will.
+
 ## 7.1.0 to 7.1.1 — a Nix gate, a build-time check, greeting tests
 
 Nothing breaks: the schema, the wire frames, the API and the greeting are
