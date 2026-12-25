@@ -151,6 +151,6 @@ impl Answerable for Input {
 
 const ETHOS: &str = include_str!("../signal.ethos");
 
-impl signal::Contracted for Input {
-    const CONTRACT_SOURCE: &'static str = ETHOS;
+impl signal::Greeting for Input {
+    const GREETING: signal::ContractDigest = signal::Handshake::of_source(ETHOS).contract_digest;
 }
