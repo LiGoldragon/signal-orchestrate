@@ -1,6 +1,6 @@
 [package]
 name = "signal-orchestrate"
-version = "8.0.0"
+version = "8.0.1"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -20,4 +20,4 @@ rkyv = { version = "0.8", default-features = false, features = ["std", "bytechec
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "75fa8a10689914efbead641e12c85e787e719a79" }
+logos-zero = { git = "https://github.com/LiGoldragon/logos-zero", rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2" }
